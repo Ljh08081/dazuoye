@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多场景智能对话机器人系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>🤖 多场景智能对话机器人系统</h1>
+            <div class="mode-selector">
+                <label>对话模式：</label>
+                <select id="modeSelect">
+                    <option value="chat">闲聊对话</option>
+                    <option value="qa">知识问答</option>
+                    <option value="service">客服咨询</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 左侧：聊天区域 -->
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message">
+                        <p>👋 欢迎使用智能对话机器人！</p>
+                        <p>请选择对话模式开始聊天</p>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <div class="input-wrapper">
+                        <input type="text" id="messageInput" placeholder="输入消息..." />
+                        <button id="sendButton">发送</button>
+                    </div>
+                    <div class="action-buttons">
+                        <button id="loadHistoryBtn">加载历史</button>
+                        <button id="clearHistoryBtn">清空历史</button>
+                        <button id="exportHistoryBtn">导出历史</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：功能面板 -->
+            <div class="sidebar">
+                <!-- 情感分析可视化 -->
+                <div class="panel sentiment-panel">
+                    <h3>💭 情感分析</h3>
+                    <div id="sentimentDisplay">
+                        <div class="sentiment-placeholder">
+                            <p>等待对话开始...</p>
+                        </div>
+                    </div>
+                    <canvas id="sentimentChart" width="200" height="150"></canvas>
+                </div>
+
+                <!-- 知识库管理 -->
+                <div class="panel knowledge-panel">
+                    <h3>📚 知识库管理</h3>
+                    <div class="knowledge-actions">
+                        <button id="addFaqBtn">添加FAQ</button>
+                        <button id="importFaqBtn">导入FAQ</button>
+                    </div>
+                    <div id="faqList" class="faq-list"></div>
+                </div>
+
+                <!-- 历史会话 -->
+                <div class="panel history-panel">
+                    <h3>💬 历史会话</h3>
+                    <div class="history-actions">
+                        <button id="refreshSessionsBtn">刷新列表</button>
+                    </div>
+                    <div id="sessionsList" class="sessions-list">
+                        <p class="loading-text">加载中...</p>
+                    </div>
+                </div>
+
+                <!-- 对话统计 -->
+                <div class="panel stats-panel">
+                    <h3>📊 对话统计</h3>
+                    <div id="statsDisplay">
+                        <p>消息数: <span id="messageCount">0</span></p>
+                        <p>平均情感: <span id="avgSentiment">-</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ添加模态框 -->
+    <div id="faqModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>添加FAQ</h2>
+            <form id="faqForm">
+                <label>问题：</label>
+                <input type="text" id="faqQuestion" required />
+                <label>答案：</label>
+                <textarea id="faqAnswer" required></textarea>
+                <label>分类：</label>
+                <input type="text" id="faqCategory" value="general" />
+                <button type="submit">添加</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+
